@@ -1,0 +1,669 @@
+/* 全局样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  overflow-x: hidden;
+  transition: all 0.3s ease;
+}
+
+/* 应用容器 */
+.app-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* 背景样式 */
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  transition: background-color 0.5s ease;
+}
+
+.background.morning {
+  background-color: #f8e9d2;
+}
+
+.background.afternoon {
+  background-color: #e6f0ff;
+}
+
+.background.evening {
+  background-color: #d8c3a5;
+}
+
+.background.night {
+  background-color: #2c3e50;
+}
+
+.window {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 200px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 4px solid #8b7355;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.window-frame {
+  width: 90%;
+  height: 90%;
+  border: 2px solid #8b7355;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.window-scene {
+  font-size: 14px;
+  text-align: center;
+  color: #555;
+}
+
+/* 情绪检查页面样式 */
+.mood-check-container {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+  animation: fadeIn 0.8s ease;
+}
+
+.mood-check-container h1 {
+  color: #8b6f47;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.mood-check-content h2 {
+  color: #6b8e23;
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.mood-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mood-form textarea {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid #d3d3d3;
+  border-radius: 12px;
+  font-size: 16px;
+  resize: none;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+}
+
+.mood-form textarea:focus {
+  outline: none;
+  border-color: #8b6f47;
+  box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1);
+}
+
+.mood-form button {
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #8b6f47, #a08460);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.mood-form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 111, 71, 0.4);
+}
+
+.mood-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 碎纸机效果 */
+.shredder-effect {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.shredder {
+  width: 100px;
+  height: 20px;
+  background: #333;
+  border-radius: 4px;
+  position: relative;
+  animation: shredder 1s ease-in-out;
+}
+
+.seed-emerging {
+  font-size: 40px;
+  animation: seedGrow 1s ease-in-out;
+}
+
+/* 烦恼选择样式 */
+.mood-selection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.mood-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(250, 250, 250, 0.8));
+  border: 2px solid #d3d3d3;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.mood-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border-color: #8b6f47;
+}
+
+.mood-button.selected {
+  background: linear-gradient(135deg, #8b6f47, #a08460);
+  color: white;
+  border-color: #8b6f47;
+  box-shadow: 0 6px 20px rgba(139, 111, 71, 0.3);
+}
+
+.mood-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mood-emoji {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.mood-name {
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.mood-button.selected .mood-emoji {
+  animation: bounce 0.5s ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shredder {
+  0% { transform: scaleX(0); }
+  50% { transform: scaleX(1); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes seedGrow {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: scale(0.5) rotate(180deg); opacity: 0.5; }
+  100% { transform: scale(1) rotate(360deg); opacity: 1; }
+}
+
+/* 植物养护页面样式 */
+.plant-care-container {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 800px;
+  width: 100%;
+  animation: fadeIn 0.8s ease;
+}
+
+.plant-info h2 {
+  color: #8b6f47;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.plant-meme {
+  color: #6b8e23;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  font-style: italic;
+}
+
+.plant-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  min-height: 200px;
+  justify-content: center;
+}
+
+.plant {
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plant-image {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+.plant:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.plant.watering .plant-image {
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+.plant.fertilizing .plant-image {
+  animation: glow 0.8s ease-in-out infinite alternate;
+}
+
+.plant.mature .plant-image {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 5px #ffd700); }
+  to { filter: drop-shadow(0 0 15px #ffd700); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.plant-message {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 12px 24px;
+  border-radius: 20px;
+  border: 2px solid #8b6f47;
+  color: #555;
+  font-size: 16px;
+  max-width: 400px;
+  animation: messageAppear 0.5s ease;
+}
+
+@keyframes messageAppear {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 生长进度条 */
+.growth-progress {
+  margin-bottom: 30px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6b8e23, #8fbc8f);
+  transition: width 0.5s ease;
+  border-radius: 10px;
+}
+
+.growth-progress p {
+  color: #555;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 养护控制 */
+.care-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.care-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, #4682b4, #5f9ea0);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.care-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(70, 130, 180, 0.4);
+}
+
+.care-button .emoji {
+  font-size: 24px;
+}
+
+/* 施肥部分 */
+.fertilizer-section {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.fertilizer-section input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #d3d3d3;
+  border-radius: 12px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+}
+
+.fertilizer-section input:focus {
+  outline: none;
+  border-color: #8b6f47;
+  box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1);
+}
+
+.fertilizer-section button {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #8b6f47, #a08460);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.fertilizer-section button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 111, 71, 0.4);
+}
+
+.fertilizer-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 成熟植物样式 */
+.mature-section {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 140, 0, 0.1));
+  padding: 30px;
+  border-radius: 16px;
+  border: 3px solid #ffd700;
+  margin-top: 20px;
+  animation: matureGlow 2s ease-in-out infinite alternate;
+}
+
+.mature-section h3 {
+  color: #8b6f47;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.mature-fruit {
+  font-size: 36px;
+  margin-bottom: 15px;
+  animation: rotate 3s linear infinite;
+}
+
+.healing-quote {
+  font-size: 18px;
+  color: #6b8e23;
+  font-style: italic;
+  margin-bottom: 20px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.harvest-button {
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.harvest-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+@keyframes matureGlow {
+  from { box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+  to { box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 音频控制样式 */
+.audio-controls {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.audio-toggle {
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #8b6f47;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  color: #555;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.audio-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.audio-toggle:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 111, 71, 0.2);
+}
+
+.audio-panel {
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid #8b6f47;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  min-width: 300px;
+}
+
+.audio-panel h3 {
+  color: #8b6f47;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.audio-note {
+  color: #666;
+  font-size: 12px;
+  margin-bottom: 15px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border-left: 3px solid #8b6f47;
+}
+
+.sound-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sound-track label {
+  flex: 1;
+  font-size: 14px;
+  color: #555;
+}
+
+.sound-track input[type="range"] {
+  flex: 2;
+}
+
+.sound-track span {
+  min-width: 40px;
+  text-align: right;
+  font-size: 14px;
+  color: #8b6f47;
+  font-weight: bold;
+}
+
+/* 淡入动画 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .mood-check-container,
+  .plant-care-container {
+    margin: 20px;
+    padding: 24px;
+  }
+  
+  .window {
+    width: 150px;
+    height: 100px;
+    top: 10px;
+    right: 10px;
+  }
+  
+  .window-scene {
+    font-size: 12px;
+  }
+  
+  .care-controls {
+    flex-direction: column;
+  }
+  
+  .fertilizer-section {
+    flex-direction: column;
+  }
+  
+  .audio-panel {
+    min-width: 250px;
+    padding: 15px;
+  }
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+  }
+  
+  .mood-check-container,
+  .plant-care-container,
+  .window,
+  .plant-message,
+  .audio-panel,
+  .audio-toggle {
+    background: rgba(30, 30, 30, 0.9);
+    color: #f0f0f0;
+    border-color: #a08460;
+  }
+  
+  .mood-form textarea,
+  .fertilizer-section input {
+    background: rgba(50, 50, 50, 0.9);
+    color: #f0f0f0;
+    border-color: #666;
+  }
+  
+  .mood-form textarea:focus,
+  .fertilizer-section input:focus {
+    border-color: #a08460;
+    box-shadow: 0 0 0 3px rgba(160, 132, 96, 0.2);
+  }
+}
