@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#27ae60"/>
+  <text x="200" y="80" font-size="28" font-weight="bold" text-anchor="middle" fill="white">推荐使用微信支付</text>
+  <rect x="100" y="100" width="200" height="200" fill="white" rx="10"/>
+  <rect x="130" y="130" width="40" height="40" fill="black"/>
+  <rect x="230" y="130" width="40" height="40" fill="black"/>
+  <rect x="130" y="230" width="40" height="40" fill="black"/>
+  <rect x="230" y="230" width="40" height="40" fill="black"/>
+  <rect x="180" y="180" width="40" height="40" fill="white" stroke="black" stroke-width="2"/>
+  <rect x="190" y="190" width="20" height="20" fill="#27ae60"/>
+  <text x="200" y="330" font-size="16" text-anchor="middle" fill="black">吃鸡脚筋(**涵)</text>
+  <rect x="200" y="400" width="30" height="30" fill="#27ae60" rx="5"/>
+  <circle cx="215" cy="415" r="5" fill="white"/>
+  <circle cx="205" cy="410" r="2" fill="white"/>
+  <text x="250" y="420" font-size="20" fill="#27ae60">微信支付</text>
+</svg>

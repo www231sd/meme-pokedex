@@ -3,6 +3,7 @@ import MoodCheck from './components/MoodCheck.jsx'
 import PlantCare from './components/PlantCare.jsx'
 import Background from './components/Background.jsx'
 import AudioControls from './components/AudioControls.jsx'
+import Advertisement from './components/Advertisement.jsx'
 
 function App() {
   const [currentView, setCurrentView] = useState('moodCheck')
@@ -64,6 +65,7 @@ function App() {
         <PlantCare plant={selectedPlant} userMood={userMood} />
       )}
       <AudioControls />
+      <Advertisement />
     </div>
   )
 }
