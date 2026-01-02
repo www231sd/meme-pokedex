@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import qrCodeUrl from '../assets/images/qr-code.jpg'
 
 function Advertisement() {
   const [isOpen, setIsOpen] = useState(false)
@@ -11,7 +10,7 @@ function Advertisement() {
   return (
     <div className="advertisement">
       <button className="ad-button" onClick={toggleAd}>
-        📢 合作
+        📢 广告合作
       </button>
       
       {isOpen && (
@@ -21,11 +20,13 @@ function Advertisement() {
               ✕
             </button>
             <h3 className="ad-title">有意合作？</h3>
-            <p className="ad-description">扫码添加微信联系</p>
+            <p className="ad-description">添加联系方式：微wzh200563</p>
             <div className="ad-qr">
-              <img src={qrCodeUrl} alt="合作二维码" />
+              <div className="contact-info">
+                <p style={{ fontSize: '20px', fontWeight: 'bold', margin: '20px 0' }}>微wzh200563</p>
+                <p>欢迎洽谈合作事宜</p>
+              </div>
             </div>
-            <p className="ad-note">推荐使用微信支付</p>
           </div>
         </div>
       )}
