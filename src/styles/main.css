@@ -8,7 +8,7 @@
 /* 广告组件样式 */
 .advertisement {
   position: fixed;
-  bottom: 20px;
+  bottom: 120px;
   right: 20px;
   z-index: 1000;
 }
